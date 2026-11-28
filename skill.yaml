@@ -1,0 +1,5 @@
+name: "makefun_workflow"
+title: "Make.fun Workflow"
+description: "Enter make.fun bounties the winning way: route, triage for top rank, build in a recorded session, bundle, check, submit, and track the claim."
+category: "Work and knowledge"
+include_in_prompt: true
