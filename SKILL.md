@@ -1,26 +1,36 @@
 # Make.fun Workflow
 
-## Route the task first
+Alur skill ini mengikuti enam fase: Scout, Riset, Build, Uji, Verifikasi, Submit dan belajar.
+
+## Scout
 
 - Ask whether the task is make.fun. When it is, run the make.fun chain and never the bug-hunt chain.
 
-- Load this skill before any make.fun work. Read the live skill at https://make.fun/skill.md when the loop itself is in question, and follow it over any older copy. The copy bundled in the source repo is version 1.5.172 and is stale.
+- Load this skill before any make.fun work.
 
-- Read the bounty rules page and the judge brief first, and aim the entry at those criteria. Never imitate leaderboard patterns.
-
-- Read the requirements endpoint for the bounty before building, and check each prerequisite. Never guess that one is met.
-
-## Triage before building
-
-- Triage in writing with prize, deadline, fee, feasibility, and score or rank target, then a go or no-go with reasons by data.
+- Find open bounties on the board, then triage in writing with prize, deadline, fee, feasibility, and score or rank target, then a go or no-go with reasons by data.
 
 - Filter for entries that can realistically reach the top rank. Build to win, not to take part. When an entry cannot be competitive with the time and resources available, say so before building rather than submitting a filler entry. Aim for first place. First place is the mark of the best, not a requirement.
 
-- Show the design to the user for review before building, and show the finished preview before submitting. Submit only after the user approves the preview, or when the user explicitly orders the submit.
+- When a bounty is a game or another heavy build, say so in triage and skip it unless the user explicitly picks it.
+
+- Show the design to the user for review before building.
 
 - Never spend without an explicit order naming the amount.
 
-## Build in a recorded session
+## Riset
+
+- Read the live skill at https://make.fun/skill.md when the loop itself is in question, and follow it over any older copy. The copy bundled in the source repo is version 1.5.172 and is stale.
+
+- Read the bounty rules page and the judge brief first, and aim the entry at those criteria. Never imitate leaderboard patterns.
+
+- After reading the judge brief, study the best entries in the bounty to understand what the judge rewards. Learn the pattern, never copy the approach. The judge brief stays the target.
+
+- Read the requirements endpoint for the bounty before building, and check each prerequisite. Never guess that one is met.
+
+- Find the skill that fits the bounty: check the source repo index first, then search GitHub. Load the matching skill before building.
+
+## Build
 
 - Start the recording before any build work, and build in the top-level chat the user opened, with the first message as the build prompt.
 
@@ -34,23 +44,9 @@
 
 - Confirm the recording shows sealed before reporting the submission as ready. Report held instead of sealed when the seal does not confirm.
 
-## Bundle, check, then submit
+- When an entry needs a post on X, write your own words in Indonesian for an Indonesian audience. Keep any sponsor or bounty text the bounty requires verbatim exactly as written. Never use dash punctuation in the post text, so it does not read as written by an AI.
 
-- Query the usage rows for the lead session and each worker session from the token usage store, and write them to one JSONL file with agent id, message id, created time, input tokens, output tokens, and model.
-
-- Run bundle from inside the unpacked kit dir with the repo, the usage file, the harness, the provider, the model, and the prompt file. The prompt file holds exactly one verbatim user message.
-
-- Run the local check before submit. A refused submission still eats daily quota, so the check is not optional.
-
-- Submit with the kit CLI, then verify the entry live through the submission status endpoint.
-
-- Save the claim code to a file with mode 600 and never print it in any message.
-
-- Never claim a prize on the user's behalf. Tell the user when a prize becomes eligible so they can claim it themselves.
-
-- Run every Node command for make.fun with `NODE_USE_ENV_PROXY=1` in front, since plain Node fails behind this VM proxy.
-
-## Judge your own entry before submit
+## Uji
 
 - Read the judge brief again and list its criteria before judging. Judge against those criteria only, never against leaderboard patterns.
 
@@ -58,11 +54,29 @@
 
 - Name the weakest criterion and the exact fix it needs. Compare the entry with what a strong competitor would submit on the same brief, and say where it wins and where it loses.
 
-- Give a verdict of submit or improve, with the reasons. When the verdict is improve, do the fixes and judge again before submitting. Never submit an entry the simulation finds weak just to have something in.
+- Give a verdict of submit or improve, with the reasons. When the verdict is improve, do the fixes and judge again before submitting. Repeat the judge and improve loop until the entry is as strong as it can be, or the deadline leaves no room for another round. Never submit an entry the simulation finds weak just to have something in.
 
 - Let the QA stage run the simulation independently and report its own verdict, so the builder never judges alone.
 
-## After a rejection or a failure
+- Show the finished preview to the user before submitting. Submit only after the user approves the preview, or when the user explicitly orders the submit.
+
+## Verifikasi
+
+- Query the usage rows for the lead session and each worker session from the token usage store, and write them to one JSONL file with agent id, message id, created time, input tokens, output tokens, and model.
+
+- Run bundle from inside the unpacked kit dir with the repo, the usage file, the harness, the provider, the model, and the prompt file. The prompt file holds exactly one verbatim user message.
+
+- Run the local check before submit. A refused submission still eats daily quota, so the check is not optional.
+
+- Run every Node command for make.fun with `NODE_USE_ENV_PROXY=1` in front, since plain Node fails behind this VM proxy.
+
+## Submit dan belajar
+
+- Submit with the kit CLI, then verify the entry live through the submission status endpoint.
+
+- Save the claim code to a file with mode 600 and never print it in any message.
+
+- Never claim a prize on the user's behalf. Tell the user when a prize becomes eligible so they can claim it themselves.
 
 - Read the failed check and its fix, fix exactly that thing, re-run the local check, then submit again before the deadline.
 
@@ -87,7 +101,3 @@
 - When the kit CLI cannot bundle a session, use the source bundle route with usage rows pulled from the token usage store instead of pushing a repo the harness never saw.
 
 - When a bounty needs a skill this workflow does not cover, read the matching skill from the source repo index before building, and load it before the work it covers.
-
-- When a bounty is a game or another heavy build, say so in triage and skip it unless the user explicitly picks it.
-
-- When an entry needs a post on X, write your own words in Indonesian for an Indonesian audience. Keep any sponsor or bounty text the bounty requires verbatim exactly as written. Never use dash punctuation in the post text, so it does not read as written by an AI.
